@@ -1,0 +1,88 @@
+<view class="container">
+  <!-- 标签栏 -->
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'all' ? 'active' : ''}}" data-tab="all" bindtap="onTabChange">
+      <text class="tab-text">全部</text>
+    </view>
+    <view class="tab-item {{currentTab === 'pending' ? 'active' : ''}}" data-tab="pending" bindtap="onTabChange">
+      <text class="tab-text">待支付</text>
+    </view>
+    <view class="tab-item {{currentTab === 'paid' ? 'active' : ''}}" data-tab="paid" bindtap="onTabChange">
+      <text class="tab-text">已支付</text>
+    </view>
+    
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="orders-list">
+    <view 
+      class="order-item" 
+      wx:for="{{orders}}" 
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="viewOrderDetail"
+    >
+      <!-- 订单头部 -->
+      <view class="order-header">
+        <text class="order-id">订单号：{{item.id}}</text>
+        <text class="order-status order-status-{{item.status}}">
+          {{item.status === 'pending' ? '待支付' : 
+            item.status === 'paid' ? '已支付' : 
+            item.status === 'canceled' ? '已取消' : ''}}
+        </text>
+      </view>
+
+      <!-- 电影信息 -->
+      <view class="movie-info">
+        <image class="movie-poster" src="{{item.poster}}" mode="aspectFill"></image>
+        <view class="movie-details">
+          <view class="movie-title">{{item.movie_title}}</view>
+          <view class="movie-meta">
+            <text class="meta-item">{{item.screening.hall_name}}</text>
+            <text class="meta-item">
+              {{item.start_time}}
+            </text>
+          </view>
+          <view class="seats-info">
+            <text class="seats-label">座位：</text>
+            <text class="seats-value">
+              <text class="info-value">{{item.formattedSeats}}</text>
+            </text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 订单底部 -->
+      <view class="order-footer">
+        <text class="order-time">{{item.createTime.split('T')[0]}}</text>
+        <view class="order-price">
+          <text class="price-label">¥</text>
+          <text class="price-number">{{item.total_amount}}</text>
+        </view>
+      </view>
+
+      <!-- 取票码 -->
+      <view class="ticket-code" wx:if="{{item.status === 'paid' && item.ticketCode}}">
+        <text class="code-label">取票码：</text>
+        <text class="code-value">{{item.ticketCode}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{orders.length === 0 && !loading}}">
+    <image class="empty-icon" src="/images/empty.png" mode="aspectFit"></image>
+    <text class="empty-text">暂无订单</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-footer" wx:if="{{loading && orders.length > 0}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 错误提示 -->
+  <view class="error-tip" wx:if="{{error && !loading}}">
+    <text>{{error}}</text>
+    <button class="retry-btn" bindtap="loadOrders">重试</button>
+  </view>
+</view>

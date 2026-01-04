@@ -1,0 +1,84 @@
+<view class="container" wx:if="{{!loading}}">
+  <!-- 电影海报和基本信息 -->
+  <view class="movie-header">
+    <image class="movie-poster" src="{{movie.poster}}" mode="aspectFill"></image>
+    <view class="movie-info">
+      <view class="movie-title">{{movie.title}}</view>
+      <view class="movie-rating">
+        <text class="rating-number">{{movie.rating}}</text>
+        <text class="rating-label">评分</text>
+      </view>
+      <view class="movie-meta">
+        <text class="meta-item">{{movie.genre}}</text>
+        <text class="meta-divider">/</text>
+        <text class="meta-item">{{movie.duration}}分钟</text>
+        <text class="meta-divider">/</text>
+        <text class="meta-item">{{movie.country}}</text>
+      </view>
+      <view class="movie-meta">
+        <text class="meta-item">导演：{{movie.director}}</text>
+      </view>
+      <view class="movie-meta">
+        <text class="meta-item">主演：{{movie.actors}}</text>
+      </view>
+      <view class="movie-date">
+        <text>{{movie.releaseDate}}上映</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 电影简介 -->
+  <view class="movie-description">
+    <view class="section-title">剧情简介</view>
+    <text class="description-text">{{movie.description}}</text>
+  </view>
+
+  <!-- 日期选择 -->
+  <view class="date-section">
+    <scroll-view scroll-x="true" class="date-scroll">
+      <view class="date-item {{selectedDate === item ? 'date-item-active' : ''}}" wx:for="{{dates}}" wx:key="index"
+        data-date="{{item}}"
+        bindtap="onDateSelect">
+        <text class="date-week">{{item === selectedDate ? '今天' : ''}}</text>
+        <text class="date-day">{{item.split('-')[2]}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 场次选择 -->
+  <view class="screenings-section">
+    <view class="section-title">选择场次</view>
+    <view class="screenings-list" wx:if="{{screenings[selectedDate] && screenings[selectedDate].length > 0}}">
+      <view class="screening-item" wx:for="{{screenings[selectedDate]}}" wx:key="index"
+        data-screening="{{item}}"
+        bindtap="onScreeningSelect">
+        <view class="screening-time">
+          <text class="start-time">{{item.startTime.split('T')[1].substring(0, 5)}}</text>
+          <text class="hall-type">{{item.Hall.type}}</text>
+        </view>
+        <view class="screening-info">
+          <text class="hall-name">{{item.Hall.name}}</text>
+          <text class="remaining-seats">剩余{{item.remainingSeats}}座</text>
+        </view>
+        <view class="screening-price">
+          <text class="price-symbol">¥</text>
+          <text class="price-number">{{item.price}}</text>
+          <text class="price-label">起</text>
+        </view>
+      </view>
+    </view>
+    <view class="no-data" wx:else>当前日期暂无场次</view>
+  </view>
+</view>
+
+<!-- 加载状态 -->
+<view class="loading-container" wx:if="{{loading}}">
+  <view class="loading-spinner"></view>
+  <text>加载中...</text>
+</view>
+
+<!-- 错误状态 -->
+<view class="error-container" wx:if="{{error && !loading}}">
+  <text class="error-text">{{error}}</text>
+  <button class="retry-btn" bindtap="loadMovieDetail">重试</button>
+</view>

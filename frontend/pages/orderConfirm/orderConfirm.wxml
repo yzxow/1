@@ -1,0 +1,70 @@
+<view class="container">
+  <!-- 电影信息 -->
+  <view class="movie-info">
+    <view class="movie-title">{{movieTitle}}</view>
+    <view class="seat-info">
+      <text class="label">所选座位：</text>
+      <text class="value">{{seatInfo}}</text>
+    </view>
+    <view class="price-info">
+      <text class="label">总价：</text>
+      <text class="value">¥{{totalPrice}}</text>
+    </view>
+  </view>
+
+  <!-- 联系人信息 -->
+  <view class="contact-info">
+    <view class="section-title">联系人信息</view>
+    
+    <view class="input-group">
+      <text class="input-label">姓名</text>
+      <input 
+        type="text" 
+        class="input-field" 
+        placeholder="请输入联系人姓名"
+        value="{{contactName}}"
+        bindinput="onNameInput"
+      />
+    </view>
+    
+    <view class="input-group">
+      <text class="input-label">手机号</text>
+      <input 
+        type="number" 
+        class="input-field" 
+        placeholder="请输入联系人手机号"
+        value="{{contactPhone}}"
+        bindinput="onPhoneInput"
+        maxlength="11"
+      />
+    </view>
+  </view>
+
+  <!-- 订单说明 -->
+  <view class="order-notice">
+    <view class="notice-title">订单说明</view>
+    <view class="notice-content">
+      <text>1. 请确认订单信息无误后提交</text>
+      <text>2. 订单提交后将锁定座位5分钟，请尽快完成支付</text>
+      <text>3. 支付成功后，凭取票码在影院自助机取票</text>
+    </view>
+  </view>
+
+  <!-- 错误提示 -->
+  <view class="error-tip" wx:if="{{error}}">{{error}}</view>
+
+  <!-- 底部提交按钮 -->
+  <view class="footer">
+    <view class="footer-price">
+      <text class="price-label">合计：</text>
+      <text class="price-symbol">¥</text>
+      <text class="price-number">{{totalPrice}}</text>
+    </view>
+    <button 
+      class="submit-btn" 
+      bindtap="submitOrder"
+      loading="{{loading}}"
+      disabled="{{loading}}"
+    >提交订单</button>
+  </view>
+</view>

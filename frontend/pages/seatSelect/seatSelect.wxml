@@ -1,0 +1,95 @@
+<view class="container" wx:if="{{!loading}}">
+  <!-- 场次信息 -->
+  <view class="screening-info">
+    <view class="movie-title">{{movieTitle}}</view>
+    <view class="info-row">
+      <text class="info-label">影厅：</text>
+      <text class="info-value">{{screeningInfo.hall_name}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">时间：</text>
+      <text class="info-value">
+        {{screeningInfo.start_time}} - 
+        {{screeningInfo.end_time}}
+      </text>
+    </view>
+  </view>
+
+  <!-- 座位布局 -->
+  <view class="seat-section">
+    <!-- 屏幕 -->
+    <view class="screen-container">
+      <view class="screen"></view>
+      <text class="screen-text">屏幕</text>
+    </view>
+
+    <!-- 座位网格 -->
+    <view class="seat-grid">
+      <view class="seat-row" wx:for="{{10}}" wx:key="rowIndex" wx:for-index="rowIndex">
+        <!-- 行号 -->
+        <text class="row-number">{{rowIndex + 1}}</text>
+        
+        <!-- 座位 -->
+        <view class="seats-row">
+          <view 
+            wx:for="{{seats}}" 
+            wx:for-item="seat"
+            wx:key="id"
+            wx:if="{{seat.row === rowIndex + 1}}"
+            class="seat-item seat-status-{{seat.status}}"
+            data-id="{{seat.id}}"
+            bindtap="onSeatSelect"
+          >
+            <text class="seat-number">{{seat.col}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 图例 -->
+    <view class="seat-legend">
+      <view class="legend-item">
+        <view class="legend-seat seat-status-0"></view>
+        <text>可选</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-seat seat-status-1"></view>
+        <text>已售</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-seat seat-status-2"></view>
+        <text>已选</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 已选座位信息 -->
+  <view class="selected-info" wx:if="{{selectedSeats.length > 0}}">
+    <view class="selected-title">已选座位</view>
+    <view class="selected-seats">
+      <text wx:for="{{selectedSeats}}" wx:key="id">{{item.row}}排{{item.col}}座{{index < selectedSeats.length - 1 ? '、' : ''}}</text>
+    </view>
+  </view>
+
+  <!-- 底部订单信息 -->
+  <view class="order-footer">
+    <view class="price-info">
+      <text class="price-label">合计：</text>
+      <text class="price-symbol">¥</text>
+      <text class="price-number">{{totalPrice}}</text>
+    </view>
+    <button class="confirm-btn" bindtap="confirmOrder">确认选座</button>
+  </view>
+</view>
+
+<!-- 加载状态 -->
+<view class="loading-container" wx:if="{{loading}}">
+  <view class="loading-spinner"></view>
+  <text>加载中...</text>
+</view>
+
+<!-- 错误状态 -->
+<view class="error-container" wx:if="{{error && !loading}}">
+  <text class="error-text">{{error}}</text>
+  <button class="retry-btn" bindtap="loadSeatInfo">重试</button>
+</view>

@@ -1,0 +1,66 @@
+<view class="container">
+  <!-- 标签栏 -->
+  <view class="tabs">
+    <view 
+      wx:for="{{tabs}}" 
+      wx:key="key"
+      class="tab-item {{currentStatus === item.key ? 'active' : ''}}"
+      data-status="{{item.key}}"
+      bindtap="onTabChange"
+    >
+      {{item.text}}
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <view class="loading"></view>
+    <text>加载中...</text>
+  </view>
+
+  <!-- 错误提示 -->
+  <view wx:elif="{{error}}" class="error-container">
+    <text class="error-message">{{error}}</text>
+  </view>
+
+  <!-- 电影列表 -->
+  <view wx:else class="movies-container">
+    <view 
+      wx:for="{{movies}}" 
+      wx:key="id"
+      class="movie-card"
+      data-id="{{item.id}}"
+      bindtap="goToMovieDetail"
+    >
+      <view class="movie-poster">
+        <image wx:if="{{item.poster}}" src="{{item.poster}}" mode="aspectFill"></image>
+        <text wx:else class="movie-poster-text">{{item.title}}</text>
+      </view>
+      <view class="movie-info">
+        <view class="movie-title-row">
+          <text class="movie-title">{{item.title}}</text>
+          <text wx:if="{{item.rating > 0}}" class="movie-rating">{{item.rating}}</text>
+        </view>
+        <text class="movie-actors">{{item.actors}}</text>
+        <text class="movie-director">导演: {{item.director}}</text>
+        <view class="movie-meta">
+          <text class="movie-genre">{{item.genre}}</text>
+          <text class="movie-duration">{{item.duration}}分钟</text>
+        </view>
+        <text class="movie-release-date">
+          {{currentStatus === 'now_playing' ? '上映中' : '上映日期: ' + item.releaseDate}}
+        </text>
+        <button 
+          wx:if="{{currentStatus === 'now_playing'}}"
+          class="buy-ticket-btn"
+          size="mini"
+          type="primary"
+          data-id="{{item.id}}"
+          bindtap="goToMovieDetail"
+        >
+          购票
+        </button>
+      </view>
+    </view>
+  </view>
+</view>
